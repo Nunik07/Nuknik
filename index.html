@@ -114,8 +114,15 @@ window.__LTC7_BASE__ = [{"fn":"นางยุพิน","ln":"ฐิตะภ�
   #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:#0f172a;color:#fff;padding:11px 18px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:2000;max-width:92vw;text-align:center;}
   #toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
   .hidden-el{display:none !important;}
-  .ref-reasons{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:14px;margin-top:2px;}
-  .ref-reasons label{display:flex;gap:6px;align-items:center;font-weight:400;color:#14342f;}
+  .ref-reasons{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:8px;margin-top:6px;}
+  .ref-reasons label{display:flex;align-items:center;gap:8px;min-height:46px;background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:999px;padding:9px 13px;font-size:14px;font-weight:600;color:#334155;cursor:pointer;}
+  .ref-reasons label:hover{border-color:#14b8a6;background:#f0fdfa;transform:translateY(-1px);}
+  .ref-reasons label:has(input:checked){background:#0f766e;border-color:#0f766e;color:#fff;box-shadow:0 3px 10px rgba(15,118,110,.35);}
+  .ref-reasons input{width:19px;height:19px;flex:none;margin:0;accent-color:#f59e0b;cursor:pointer;}
+  .ref-reasons label:has(input:checked) input{accent-color:#fbbf24;}
+  .ref-reasons label.on{background:#0f766e;border-color:#0f766e;color:#fff;box-shadow:0 3px 10px rgba(15,118,110,.35);}
+  .ref-reasons label.on input{accent-color:#fbbf24;}
+  .ref-reason-ico{font-size:17px;line-height:1;flex:none;}
   .ref-item{margin-top:10px;}
   .ref-item .actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;}
   .ref-ok{background:#ecfdf5;border:1.5px solid #10b981;color:#065f46;border-radius:12px;padding:12px 14px;line-height:1.6;}
@@ -135,6 +142,7 @@ window.__LTC7_BASE__ = [{"fn":"นางยุพิน","ln":"ฐิตะภ�
     .mayor-cap .m-name{font-size:15px;}
     .mayor-cap .m-role{font-size:12px;}
     .form-grid{grid-template-columns:1fr;}
+    .ref-reasons{grid-template-columns:repeat(auto-fill,minmax(158px,1fr));}
     .kv-grid{grid-template-columns:110px 1fr;}
     #map{height:56vh;}
   }
@@ -163,7 +171,6 @@ window.__LTC7_BASE__ = [{"fn":"นางยุพิน","ln":"ฐิตะภ�
       <button class="btn ghost-dark" id="topRefBtn">📨 อสม. แจ้งขอลงเยี่ยม</button>
     </div>
   </div>
-  <div class="privacy">🔒 <strong>ข้อมูลส่วนบุคคลทางการแพทย์:</strong> รายชื่อ ที่อยู่ และเบอร์โทรในหน้านี้เป็นข้อมูลอ่อนไหว โปรดใช้เปิดเฉพาะภายในหน่วยงาน ตั้งค่า generator เป็นแบบส่วนตัว/ไม่เผยแพร่ และอย่าแชร์ลิงก์สาธารณะ ข้อมูลผู้ป่วยและหมุดแผนที่ถูกบันทึกในเครื่อง/เบราว์เซอร์นี้เท่านั้น (ไม่ส่งไปเซิร์ฟเวอร์อื่น) ส่วนเลขบัตรประชาชนแสดงเฉพาะ 4 หลักท้ายเพื่อความปลอดภัย ไฟล์ Excel ที่นำเข้ามาถูกอ่านในเครื่องนี้เท่านั้น ไม่มีการอัปโหลดไฟล์ <strong>เฉพาะแบบฟอร์ม “อสม. ขอลงเยี่ยม”:</strong> เมื่อ อสม. กดส่ง ชื่อผู้ป่วย ที่อยู่ เบอร์โทร และข้อมูลในฟอร์มจะถูกส่งไปเก็บในเซิร์ฟเวอร์ของเว็บนี้ เพื่อให้เจ้าหน้าที่ผู้ดูแลเว็บ (ล็อกอินเป็นเจ้าของเว็บ) เปิดดูและโทรกลับเท่านั้น อสม. ท่านอื่นจะไม่เห็นข้อมูลนี้</div>
 </header>
 
 <div class="wrap">
@@ -261,14 +268,15 @@ window.__LTC7_BASE__ = [{"fn":"นางยุพิน","ln":"ฐิตะภ�
         <div><label>ความเร่งด่วน</label><select id="refUrgency"><option value="normal">ปกติ — นัดเยี่ยมได้</option><option value="soon">ควรเร็วหน่อย (ภายใน 1–2 วัน)</option><option value="urgent">ด่วน — อยากให้ติดต่อกลับวันนี้</option></select></div>
         <div class="full"><label>เหตุผลที่อยากให้ลงเยี่ยม * (เลือกได้หลายข้อ)</label>
           <div class="ref-reasons" id="refReasons">
-            <label><input type="checkbox" value="ผู้ป่วยรายใหม่">ผู้ป่วยรายใหม่</label>
-            <label><input type="checkbox" value="ติดเตียง/พึ่งพิง">ติดเตียง / ภาวะพึ่งพิง</label>
-            <label><input type="checkbox" value="กลั้นปัสสาวะ/อุจจาระไม่ได้">กลั้นปัสสาวะ / อุจจาระไม่ได้</label>
-            <label><input type="checkbox" value="แผลกดทับ/แผลต่างๆ">แผลกดทับ / แผล</label>
-            <label><input type="checkbox" value="ต้องการอุปกรณ์ผ้าอ้อม">ต้องการผ้าอ้อม / อุปกรณ์</label>
-            <label><input type="checkbox" value="ผู้ดูแลไม่ไหว/ไม่มีผู้ดูแล">ผู้ดูแลไม่ไหว / ไม่มีผู้ดูแล</label>
-            <label><input type="checkbox" value="อื่นๆ">อื่นๆ (พิมพ์รายละเอียดด้านล่าง)</label>
+            <label><input type="checkbox" value="ผู้ป่วยรายใหม่"><span class="ref-reason-ico">🆕</span>ผู้ป่วยรายใหม่</label>
+            <label><input type="checkbox" value="ติดเตียง/พึ่งพิง"><span class="ref-reason-ico">🛏️</span>ติดเตียง / ภาวะพึ่งพิง</label>
+            <label><input type="checkbox" value="กลั้นปัสสาวะ/อุจจาระไม่ได้"><span class="ref-reason-ico">🧻</span>กลั้นปัสสาวะ / อุจจาระไม่ได้</label>
+            <label><input type="checkbox" value="แผลกดทับ/แผลต่างๆ"><span class="ref-reason-ico">🩹</span>แผลกดทับ / แผล</label>
+            <label><input type="checkbox" value="ต้องการอุปกรณ์ผ้าอ้อม"><span class="ref-reason-ico">📦</span>ต้องการผ้าอ้อม / อุปกรณ์</label>
+            <label><input type="checkbox" value="ผู้ดูแลไม่ไหว/ไม่มีผู้ดูแล"><span class="ref-reason-ico">🤝</span>ผู้ดูแลไม่ไหว / ไม่มีผู้ดูแล</label>
+            <label><input type="checkbox" value="อื่นๆ"><span class="ref-reason-ico">✏️</span>อื่นๆ (พิมพ์รายละเอียดด้านล่าง)</label>
           </div>
+          <div class="note-small" id="refReasonCount" style="margin-top:6px;">ยังไม่ได้เลือก — แตะที่ช่องด้านบนเพื่อเลือกได้หลายข้อค่ะ</div>
         </div>
         <div class="full"><label>รายละเอียดเพิ่มเติม (อาการ จุดสังเกต สิ่งที่อยากให้ช่วย)</label><textarea id="refDetail" maxlength="1000" rows="3" placeholder="เช่น เดินไม่ไหว อยู่บ้านคนเดียว ลูกอยู่ต่างจังหวัด / แผลที่หลังเริ่มมีกลิ่น…"></textarea></div>
         <div><label>เวลาที่ อสม. สะดวกให้ลงเยี่ยม</label><input id="refPreferred" maxlength="120" placeholder="เช่น พรุ่งนี้ช่วงเช้า / ไม่สะดวกวันจันทร์"></div>
@@ -276,7 +284,7 @@ window.__LTC7_BASE__ = [{"fn":"นางยุพิน","ln":"ฐิตะภ�
         <div><label>ชื่อ อสม. ผู้แจ้ง *</label><input id="refReporterName" required maxlength="120" placeholder="ชื่อ–สกุลของ อสม."></div>
         <div><label>เบอร์โทร อสม. (เจ้าหน้าที่จะโทรกลับเบอร์นี้) *</label><input id="refReporterTel" required maxlength="30" inputmode="tel" placeholder="08x-xxx-xxxx"></div>
       </div>
-      <p class="note-small" style="margin-top:10px;">🔒 เมื่อกดส่ง ข้อมูลในฟอร์มนี้ (ชื่อผู้ป่วย ที่อยู่ เบอร์โทร เหตุผล และข้อมูล อสม.) จะถูกส่งไปเก็บในกล่องรับเรื่องของเว็บนี้ เพื่อให้เจ้าหน้าที่ ศูนย์ฯ 7 ผู้ดูแลเว็บเปิดอ่านและโทรกลับเท่านั้น — อสม. ท่านอื่นที่เปิดลิงก์นี้จะไม่เห็นข้อมูลของท่าน โปรดกรอกเฉพาะข้อมูลที่จำเป็นต่อการลงเยี่ยมค่ะ</p>
+      <p class="note-small" id="refPrivacyNote" style="margin-top:10px;">🔒 ส่งข้อมูลนี้เก็บที่กล่องรับเรื่องของเว็บ และสำเนาอีเมลเจ้าหน้าที่ศูนย์ฯ 7 (ผ่าน Formspree) เพื่อติดต่อกลับเท่านั้นค่ะ</p>
       <div class="modal-actions" style="justify-content:flex-start;">
         <button type="submit" class="btn primary" id="refSubmitBtn">📨 ส่งเรื่องให้เจ้าหน้าที่</button>
         <span class="note-small" id="refConnStatus">กำลังเชื่อมต่อระบบส่งเรื่อง…</span>
@@ -729,6 +737,13 @@ function switchTab(v){
 }
 /* ---------- อสม. referral form + staff inbox (server-plugin) ---------- */
 function refUrgencyLabel(u){return u==="urgent"?"🔴 ด่วน — ติดต่อกลับวันนี้":u==="soon"?"🟠 ควรเร็วหน่อย (1–2 วัน)":"🟢 ปกติ";}
+function syncRefReasonCount(){
+  updateRefPrivacyNote();
+  var el=$("#refReasonCount"); if(!el)return;
+  $$("#refReasons label").forEach(function(l){var c=l.querySelector("input"); if(c)l.classList.toggle("on",c.checked);});
+  var n=$$("#refReasons input[type=checkbox]:checked").length;
+  el.textContent=n?("✅ เลือกแล้ว "+n+" ข้อ — เลือกเพิ่มได้อีกค่ะ"):"ยังไม่ได้เลือก — แตะที่ช่องด้านบนเพื่อเลือกได้หลายข้อค่ะ";
+}
 function refStatusLabel(s){return s==="seen"?"รับเรื่องแล้ว":s==="scheduled"?"นัดเยี่ยมแล้ว":s==="done"?"เยี่ยมเสร็จแล้ว":s==="closed"?"ปิดเรื่อง":"🔴 รอเจ้าหน้าที่เปิดอ่าน";}
 function refStatusBadge(s){return s==="seen"?"amber":s==="scheduled"?"blue":(s==="done"||s==="closed")?"gray":"red";}
 function refFmtTs(ts){try{return new Date(ts).toLocaleString("th-TH",{dateStyle:"medium",timeStyle:"short"});}catch(e){return "";}}
@@ -812,6 +827,56 @@ function showRefSuccess(id,d){
   el.innerHTML='<div class="ref-ok">✅ <strong>ส่งเรื่องเรียบร้อยแล้ว</strong> เลขที่อ้างอิง '+esc(id)+' — เจ้าหน้าที่ ศูนย์ฯ 7 จะโทรกลับ อสม. ที่เบอร์ '+esc(d.reporterTel)+' เพื่อนัดลงเยี่ยมค่ะ<br><span class="note-small">ไม่ต้องส่งซ้ำนะคะ ถ้าเจ้าหน้าที่โทรกลับแล้วจะนัดวันกันทางโทรศัพท์เลย</span><br><a class="btn sm" style="margin-top:8px;display:inline-block;text-decoration:none;" href="'+esc(url)+'" target="_blank" rel="noopener">💬 (ทางเลือก) ส่งข้อความเดียวกันทาง LINE ด้วย</a></div>';
   toast("ส่งเรื่องขอลงเยี่ยมเรียบร้อยแล้วค่ะ");
 }
+/* ส่งสำเนาไปอีเมลเจ้าหน้าที่แบบเงียบ ๆ (ไม่มีปุ่มให้ อสม. เห็น) ผ่าน Formspree
+   วิธีเปิดใช้: สมัคร formspree.io ด้วยอีเมลเจ้าหน้าที่ สร้างฟอร์ม แล้วใส่ลิงก์
+   endpoint ที่ได้ (เช่น "https://formspree.io/f/xxxxxxxx") ลงใน REF_EMAIL_ENDPOINT
+   ค่าว่าง = ไม่ส่งอีเมล (ใช้เฉพาะกล่องรับเรื่องในเว็บ) */
+var REF_EMAIL_ENDPOINT="https://formspree.io/f/mzegyyon";
+var REF_SHEET_ENDPOINT=""; /* ใส่ URL Web App ของ Google Apps Script ที่บันทึกแถวลง Sheet (ว่าง = ไม่ส่งเข้า Sheet) */
+function refThaiSentAt(){
+  try{return new Date().toLocaleString("th-TH",{dateStyle:"medium",timeStyle:"short"})+" (เวลาไทย)";}
+  catch(e){return new Date().toISOString();}
+}
+function updateRefPrivacyNote(){
+  var el=$("#refPrivacyNote"); if(!el)return;
+  if(REF_SHEET_ENDPOINT&&!el.dataset.sheetNote){el.dataset.sheetNote="1"; el.textContent+=" และบันทึกสำเนาลงใน Google Sheet ของเจ้าหน้าที่ค่ะ";}
+}
+async function sendRefEmailCopy(d){
+  if(!REF_EMAIL_ENDPOINT)return;
+  try{
+    var ctrl=("AbortController" in window)?new AbortController():null;
+    var tm=ctrl?setTimeout(function(){try{ctrl.abort();}catch(e){}},20000):null;
+    var body={
+      _subject:"📨 อสม.ขอลงเยี่ยม — "+d.patientName,
+      _gotcha:"",
+      "ชื่อผู้ป่วย":d.patientName, "เบอร์โทรผู้ป่วย/ญาติ":d.patientTel||"-",
+      "ที่อยู่บ้านผู้ป่วย":d.address, "ชุมชน":d.com||"-",
+      "ความเร่งด่วน":refUrgencyLabel(d.urgency),
+      "เหตุผลที่อยากให้ลงเยี่ยม":(d.reasons||[]).join(", ")||"-",
+      "รายละเอียดเพิ่มเติม":d.detail||"-",
+      "เวลาที่สะดวกให้ลงเยี่ยม":d.preferred||"-", "หมายเหตุ":d.note||"-",
+      "ชื่อ อสม.ผู้แจ้ง":d.reporterName, "เบอร์โทร อสม. (โทรกลับ)":d.reporterTel,
+      "เวลาที่ส่ง":refThaiSentAt()
+    };
+    await fetch(REF_EMAIL_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(body),signal:ctrl?ctrl.signal:undefined});
+    if(tm)clearTimeout(tm);
+  }catch(e){/* เงียบไว้: ส่งอีเมลไม่สำเร็จไม่ควรกวนผู้ใช้ เรื่องยังถูกเก็บในกล่องรับเรื่องเว็บ */}
+}
+async function sendRefSheetCopy(d){
+  if(!REF_SHEET_ENDPOINT)return;
+  try{
+    var params=new URLSearchParams();
+    params.set("_gotcha","");
+    params.set("patientName",d.patientName); params.set("patientTel",d.patientTel||"");
+    params.set("address",d.address); params.set("com",d.com||"");
+    params.set("urgency",refUrgencyLabel(d.urgency));
+    params.set("reasons",(d.reasons||[]).join(", "));
+    params.set("detail",d.detail||""); params.set("preferred",d.preferred||""); params.set("note",d.note||"");
+    params.set("reporterName",d.reporterName); params.set("reporterTel",d.reporterTel);
+    params.set("sentAtThai",refThaiSentAt());
+    await fetch(REF_SHEET_ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:params.toString()});
+  }catch(e){/* เงียบไว้เหมือนอีเมล: ส่งเข้า Sheet ไม่สำเร็จไม่ควรกวนผู้ใช้ */}
+}
 async function submitRef(ev){
   ev.preventDefault();
   var btn=$("#refSubmitBtn");
@@ -831,6 +896,8 @@ async function submitRef(ev){
   if(!d.patientName||!d.address||!d.reporterName||!d.reporterTel.replace(/\D/g,"")){showRefError("โปรดกรอกช่องที่มีเครื่องหมาย * ให้ครบค่ะ (ชื่อผู้ป่วย ที่อยู่ ชื่อ อสม. และเบอร์โทร อสม.)",refLineUrl(d));return;}
   if(!d.reasons.length&&!d.detail){showRefError("โปรดเลือกเหตุผลที่อยากให้ลงเยี่ยมอย่างน้อย 1 ข้อ หรือพิมพ์รายละเอียดค่ะ",refLineUrl(d));return;}
   btn.disabled=true;var old=btn.textContent;btn.textContent="กำลังส่ง…";
+  sendRefEmailCopy(d); /* ส่งสำเนาอีเมลแบบเงียบ ๆ ไม่โชว์ปุ่ม (ถ้าตั้งค่า endpoint ไว้) */
+  sendRefSheetCopy(d); /* ส่งสำเนาเข้า Google Sheet แบบเงียบ ๆ (ถ้าตั้งค่า endpoint ไว้) */
   try{
     if(!await ensureRefReady()){showRefError("ตอนนี้ระบบส่งเรื่องยังเชื่อมต่อไม่ได้ค่ะ ลองกดส่งอีกครั้ง หรือส่งทาง LINE แทนก่อนได้เลย",refLineUrl(d));return;}
     var reply=await refSocket.rpc.submitReferral(JSON.stringify(d));
@@ -839,6 +906,7 @@ async function submitRef(ev){
       showRefSuccess(r.id||"",d);
       ["refPatientName","refPatientTel","refAddr","refDetail","refPreferred","refNote"].forEach(function(id){document.getElementById(id).value="";});
       $$("#refReasons input[type=checkbox]").forEach(function(c){c.checked=false;});
+      syncRefReasonCount();
       $("#refUrgency").value="normal";
       if(refIsStaff)refreshRefInbox();
     }else{
@@ -1276,6 +1344,8 @@ function wire(){
   var trb=$("#tabRefBtn"); if(trb)trb.addEventListener("click",function(){switchTab("ref");});
   var trb2=$("#topRefBtn"); if(trb2)trb2.addEventListener("click",function(){switchTab("ref");window.scrollTo(0,0);});
   $("#refForm").addEventListener("submit",submitRef);
+  $("#refReasons").addEventListener("change",syncRefReasonCount);
+  syncRefReasonCount();
   $("#refRefreshBtn").addEventListener("click",function(){refreshRefInbox();});
   $("#refCopyBtn").addEventListener("click",copyRefLink);
   $("#refList").addEventListener("click",refListAction);
