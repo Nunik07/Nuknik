@@ -13,9 +13,10 @@ window.__LTC7_BASE__ = [{"fn":"นางยุพิน","ln":"ฐิตะภ�
   button{font-family:inherit;cursor:pointer;}
   .topbar{background:linear-gradient(135deg,#0b5e57,#0f766e 55%,#14919b);color:#fff;padding:18px 20px 14px;}
   .topbar-inner{max-width:1240px;margin:0 auto;display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between;}
-  .brand{display:flex;gap:14px;align-items:center;min-width:280px;flex:1;}
-  .brand-logo{width:82px;height:82px;border-radius:50%;background:#fff;object-fit:cover;flex:none;border:3px solid rgba(255,255,255,.95);box-shadow:0 4px 16px rgba(0,0,0,.30);}
-  .mayor-card{margin:0;display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.45);border-radius:18px;padding:7px 16px 7px 10px;box-shadow:0 4px 14px rgba(0,0,0,.18);}
+  .brand{display:flex;gap:14px;align-items:center;min-width:280px;flex:1;order:2;}
+  .brand-logo{width:82px;height:82px;border-radius:50%;background:#fff;object-fit:cover;flex:none;border:3px solid rgba(255,255,255,.95);box-shadow:0 4px 16px rgba(0,0,0,.30);order:2;}
+  .brand-text{order:1;}
+  .mayor-card{margin:0;display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.45);border-radius:18px;padding:7px 16px 7px 10px;box-shadow:0 4px 14px rgba(0,0,0,.18);order:1;}
   .mayor-card img{height:114px;width:auto;display:block;filter:drop-shadow(0 3px 6px rgba(0,0,0,.30));}
   .mayor-cap{color:#fff;line-height:1.4;min-width:122px;}
   .mayor-cap .m-name{font-size:17px;font-weight:800;letter-spacing:.2px;}
@@ -23,7 +24,7 @@ window.__LTC7_BASE__ = [{"fn":"นางยุพิน","ln":"ฐิตะภ�
   .legend-logo{width:19px;height:19px;border-radius:50%;object-fit:cover;vertical-align:-5px;margin-right:3px;border:1px solid #94a3b8;background:#fff;}
   .brand h1{font-size:21px;margin:0;line-height:1.3;}
   .brand p{margin:3px 0 0;font-size:13px;opacity:.92;text-wrap:balance;}
-  .top-actions{display:flex;gap:8px;flex-wrap:wrap;}
+  .top-actions{display:flex;gap:8px;flex-wrap:wrap;order:3;}
   .btn{border:1px solid #0f766e;background:#fff;color:#0b5e57;padding:8px 14px;border-radius:999px;font-size:14px;font-weight:600;}
   .btn:hover{background:#e6f4f1;}
   .btn.primary{background:#0f766e;color:#fff;border-color:#0f766e;}
@@ -61,7 +62,7 @@ window.__LTC7_BASE__ = [{"fn":"นางยุพิน","ln":"ฐิตะภ�
   .filters select{padding:8px 10px;border:1.5px solid #94a3b8;border-radius:10px;font-size:14px;font-family:inherit;background:#fff;max-width:210px;}
   .filters label{font-size:13px;color:#47635e;display:flex;gap:5px;align-items:center;}
   .result-line{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 12px;font-size:14px;color:#47635e;}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(315px,1fr));gap:12px;}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(315px,100%),1fr));gap:12px;}
   .card{background:#fbfefd;border:1px solid #d7e8e3;border-left:6px solid #0f766e;border-radius:14px;padding:13px 14px;}
   .card.inc{border-left-color:#9333ea;}
   .card.deceased{opacity:.65;border-left-color:#94a3b8;}
@@ -128,12 +129,14 @@ window.__LTC7_BASE__ = [{"fn":"นางยุพิน","ln":"ฐิตะภ�
   .ref-ok{background:#ecfdf5;border:1.5px solid #10b981;color:#065f46;border-radius:12px;padding:12px 14px;line-height:1.6;}
   .ref-err{background:#fff1f2;border:1.5px solid #f43f5e;color:#9f1239;border-radius:12px;padding:12px 14px;line-height:1.6;}
   .cnt{background:#dc2626;color:#fff;border-radius:999px;padding:1px 8px;font-size:12px;margin-left:4px;}
+  .btn.stage-on{opacity:1 !important;background:#0f766e;border-color:#0f766e;color:#fff;cursor:default;}
   @media(max-width:640px){
-    .topbar-inner{justify-content:center;}
-    .brand{flex:0 1 100%;flex-direction:column;text-align:center;min-width:0;gap:10px;}
-    .brand .brand-text{text-align:center;}
-    .mayor-card{margin:0 auto;}
-    .top-actions{justify-content:center;width:100%;}
+    .topbar-inner{justify-content:center;gap:10px 14px;}
+    .brand{display:contents;}
+    .brand-logo{order:2;align-self:center;}
+    .brand .brand-text{order:3;flex:0 1 100%;text-align:center;}
+    .mayor-card{order:1;margin:0;align-self:center;}
+    .top-actions{order:4;justify-content:center;width:100%;}
     .brand h1{font-size:18px;}
     .brand-logo{width:60px;height:60px;border-width:2px;}
     .mayor-card{padding:5px 12px 5px 8px;gap:9px;border-radius:14px;}
@@ -143,8 +146,15 @@ window.__LTC7_BASE__ = [{"fn":"นางยุพิน","ln":"ฐิตะภ�
     .mayor-cap .m-role{font-size:12px;}
     .form-grid{grid-template-columns:1fr;}
     .ref-reasons{grid-template-columns:repeat(auto-fill,minmax(158px,1fr));}
+    .grid{grid-template-columns:1fr;}
     .kv-grid{grid-template-columns:110px 1fr;}
     #map{height:56vh;}
+  }
+  @media(max-width:400px){
+    .brand-logo{width:52px;height:52px;}
+    .mayor-card img{height:70px;}
+    .mayor-cap .m-name{font-size:13.5px;}
+    .mayor-cap .m-role{font-size:11px;}
   }
 </style>
 
@@ -284,7 +294,7 @@ window.__LTC7_BASE__ = [{"fn":"นางยุพิน","ln":"ฐิตะภ�
         <div><label>ชื่อ อสม. ผู้แจ้ง *</label><input id="refReporterName" required maxlength="120" placeholder="ชื่อ–สกุลของ อสม."></div>
         <div><label>เบอร์โทร อสม. (เจ้าหน้าที่จะโทรกลับเบอร์นี้) *</label><input id="refReporterTel" required maxlength="30" inputmode="tel" placeholder="08x-xxx-xxxx"></div>
       </div>
-      <p class="note-small" id="refPrivacyNote" style="margin-top:10px;">🔒 ส่งข้อมูลนี้เก็บที่กล่องรับเรื่องของเว็บ และสำเนาอีเมลเจ้าหน้าที่ศูนย์ฯ 7 (ผ่าน Formspree) เพื่อติดต่อกลับเท่านั้นค่ะ</p>
+      <p class="note-small" id="refPrivacyNote" style="margin-top:10px;">🔒 ส่งข้อมูลเก็บที่เว็บและเมลเจ้าหน้าที่ เพื่อติดต่อกลับค่ะ</p>
       <div class="modal-actions" style="justify-content:flex-start;">
         <button type="submit" class="btn primary" id="refSubmitBtn">📨 ส่งเรื่องให้เจ้าหน้าที่</button>
         <span class="note-small" id="refConnStatus">กำลังเชื่อมต่อระบบส่งเรื่อง…</span>
@@ -293,14 +303,8 @@ window.__LTC7_BASE__ = [{"fn":"นางยุพิน","ln":"ฐิตะภ�
     <div id="refResult" style="margin-top:12px;"></div>
     <div id="staffInbox" class="hidden-el" style="margin-top:18px;border-top:2px solid #ccfbf1;padding-top:14px;">
       <h2 style="margin:2px 0 6px;font-size:19px;">🗂️ กล่องรับเรื่องสำหรับเจ้าหน้าที่ <span id="refCount"></span></h2>
-      <p class="note-small">ส่วนนี้เห็นเฉพาะเครื่องที่ล็อกอิน perchance.org เป็นเจ้าของ/ผู้แก้ไขเว็บนี้เท่านั้น (เครื่องของ อสม. จะไม่เห็น) · เปิดหน้านี้แล้วรายการจะอัปเดตให้เอง</p>
       <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0;">
         <button class="btn sm primary" id="refRefreshBtn" type="button">🔄 รีเฟรชรายการ</button>
-        <span class="note-small">ลิงก์สำหรับส่งให้ อสม. กรอก (ส่งทาง LINE ได้เลย):</span>
-      </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <input id="refShareLink" readonly style="flex:1;min-width:240px;padding:9px 10px;border:1.5px solid #94a3b8;border-radius:10px;font-family:inherit;font-size:13px;">
-        <button class="btn sm" id="refCopyBtn" type="button">📋 คัดลอกลิงก์</button>
       </div>
       <div id="refList"></div>
       <div id="refEmpty" class="note-small" style="padding:14px 0;">ยังไม่มีเรื่องแจ้งเข้ามาค่ะ — เมื่อ อสม. กดส่งจากลิงก์ รายการจะโผล่ที่นี่พร้อมปุ่มโทรกลับ</div>
@@ -744,23 +748,13 @@ function syncRefReasonCount(){
   var n=$$("#refReasons input[type=checkbox]:checked").length;
   el.textContent=n?("✅ เลือกแล้ว "+n+" ข้อ — เลือกเพิ่มได้อีกค่ะ"):"ยังไม่ได้เลือก — แตะที่ช่องด้านบนเพื่อเลือกได้หลายข้อค่ะ";
 }
-function refStatusLabel(s){return s==="seen"?"รับเรื่องแล้ว":s==="scheduled"?"นัดเยี่ยมแล้ว":s==="done"?"เยี่ยมเสร็จแล้ว":s==="closed"?"ปิดเรื่อง":"🔴 รอเจ้าหน้าที่เปิดอ่าน";}
+function refStatusLabel(s){return s==="seen"?"รับเรื่อง":s==="scheduled"?"กำลังดำเนินการ":(s==="done"||s==="closed")?"เสร็จแล้ว":"🔴 รอเจ้าหน้าที่เปิดอ่าน";}
 function refStatusBadge(s){return s==="seen"?"amber":s==="scheduled"?"blue":(s==="done"||s==="closed")?"gray":"red";}
 function refFmtTs(ts){try{return new Date(ts).toLocaleString("th-TH",{dateStyle:"medium",timeStyle:"short"});}catch(e){return "";}}
 function updateRefConnStatus(msg){
   var el=$("#refConnStatus"); if(!el)return;
   if(msg)el.textContent=msg;
   else el.textContent=refReady?"🟢 พร้อมส่งเรื่องแล้ว — กดส่งได้เลยค่ะ":"🔴 ยังเชื่อมต่อระบบส่งเรื่องไม่ได้ (อินเทอร์เน็ตมีปัญหา หรือเว็บยังไม่ถูกบันทึก/เผยแพร่ให้ใช้ข้ามเครื่อง) โปรดลองกดส่งอีกครั้ง";
-}
-function setRefShareLink(){
-  var el=$("#refShareLink"); if(!el)return;
-  var base = window.generatorName ? ("https://perchance.org/"+window.generatorName) : location.href.split("#")[0].split("?")[0];
-  el.value=base+"#asm";
-}
-async function copyRefLink(){
-  var el=$("#refShareLink"); if(!el)return;
-  try{await navigator.clipboard.writeText(el.value);toast("คัดลอกลิงก์สำหรับ อสม. แล้ว ส่งทาง LINE ได้เลยค่ะ");}
-  catch(e){el.select();try{document.execCommand("copy");}catch(e2){}toast("เลือกข้อความในช่องลิงก์แล้วกดคัดลอกได้เลยค่ะ");}
 }
 function scheduleRefReconnect(){
   if(refReconnectTimer)return;
@@ -769,7 +763,7 @@ function scheduleRefReconnect(){
 }
 async function initRefSocket(){
   if(refConnecting||refReady)return;
-  if(typeof root==="undefined"||!root.createServerSocket){updateRefConnStatus("🔴 เครื่องนี้ยังเชื่อมต่อระบบส่งเรื่องไม่ได้ (เวอร์ชันนี้ถูกเปิดนอก Perchance จึงส่งเรื่องเข้ากล่องเจ้าหน้าที่ไม่ได้ — กดส่งแล้วใช้ปุ่มส่งทาง LINE แทนได้ค่ะ)");return;}
+  if(typeof root==="undefined"||!root.createServerSocket){updateRefConnStatus(REF_EMAIL_ENDPOINT?"🟡 เวอร์ชันนี้อยู่นอก Perchance: กดส่งแล้วระบบจะแจ้งเตือนเจ้าหน้าที่ทางอีเมลค่ะ (กล่องรับเรื่องในเว็บใช้ได้เฉพาะบน Perchance)":"🟡 เวอร์ชันนี้อยู่นอก Perchance และยังไม่ได้ตั้งค่าอีเมล: กดส่งแล้วใช้ปุ่มส่งทาง LINE แทนได้ค่ะ");return;}
   refConnecting=true;
   var sock=null;
   try{
@@ -787,7 +781,7 @@ async function initRefSocket(){
     await Promise.race([sock.opened,toP]);
     refReady=true;refBackoff=5000;
     try{refIsStaff=await sock.proveDev();}catch(e){refIsStaff=false;}
-    updateRefConnStatus(refIsStaff?"🟢 พร้อมส่งเรื่องแล้วค่ะ (เครื่องนี้เห็นกล่องรับเรื่องเจ้าหน้าที่ด้วย)":"🟢 พร้อมส่งเรื่องแล้วค่ะ");
+    updateRefConnStatus("🟢 พร้อมส่งเรื่องแล้วค่ะ");
     $("#staffInbox").classList.toggle("hidden-el",!refIsStaff);
     if(refIsStaff){refreshRefInbox();if(refPollTimer)clearInterval(refPollTimer);refPollTimer=setInterval(function(){if(refIsStaff&&refReady)refreshRefInbox();},60000);}
   }catch(e){
@@ -842,7 +836,7 @@ function updateRefPrivacyNote(){
   if(REF_SHEET_ENDPOINT&&!el.dataset.sheetNote){el.dataset.sheetNote="1"; el.textContent+=" และบันทึกสำเนาลงใน Google Sheet ของเจ้าหน้าที่ค่ะ";}
 }
 async function sendRefEmailCopy(d){
-  if(!REF_EMAIL_ENDPOINT)return;
+  if(!REF_EMAIL_ENDPOINT)return false;
   try{
     var ctrl=("AbortController" in window)?new AbortController():null;
     var tm=ctrl?setTimeout(function(){try{ctrl.abort();}catch(e){}},20000):null;
@@ -858,9 +852,10 @@ async function sendRefEmailCopy(d){
       "ชื่อ อสม.ผู้แจ้ง":d.reporterName, "เบอร์โทร อสม. (โทรกลับ)":d.reporterTel,
       "เวลาที่ส่ง":refThaiSentAt()
     };
-    await fetch(REF_EMAIL_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(body),signal:ctrl?ctrl.signal:undefined});
+    var emailRes=await fetch(REF_EMAIL_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(body),signal:ctrl?ctrl.signal:undefined});
     if(tm)clearTimeout(tm);
-  }catch(e){/* เงียบไว้: ส่งอีเมลไม่สำเร็จไม่ควรกวนผู้ใช้ เรื่องยังถูกเก็บในกล่องรับเรื่องเว็บ */}
+    return !!(emailRes&&emailRes.ok);
+  }catch(e){/* เงียบไว้: ส่งอีเมลไม่สำเร็จไม่ควรกวนผู้ใช้ เรื่องยังถูกเก็บในกล่องรับเรื่องเว็บ */ return false;}
 }
 async function sendRefSheetCopy(d){
   if(!REF_SHEET_ENDPOINT)return;
@@ -876,6 +871,18 @@ async function sendRefSheetCopy(d){
     params.set("sentAtThai",refThaiSentAt());
     await fetch(REF_SHEET_ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:params.toString()});
   }catch(e){/* เงียบไว้เหมือนอีเมล: ส่งเข้า Sheet ไม่สำเร็จไม่ควรกวนผู้ใช้ */}
+}
+function clearRefFormFields(){
+  ["refPatientName","refPatientTel","refAddr","refDetail","refPreferred","refNote"].forEach(function(id){document.getElementById(id).value="";});
+  $$("#refReasons input[type=checkbox]").forEach(function(c){c.checked=false;});
+  syncRefReasonCount();
+  $("#refUrgency").value="normal";
+}
+function showRefEmailOnlySuccess(d){
+  var el=$("#refResult");
+  var url=refLineUrl(d);refLastLineUrl=url;
+  el.innerHTML='<div class="ref-ok">✅ <strong>ส่งเรื่องเรียบร้อยแล้ว</strong> — ระบบได้แจ้งเตือนเจ้าหน้าที่ศูนย์ฯ 7 ทางอีเมลเรียบร้อยค่ะ เจ้าหน้าที่จะโทรกลับ อสม. ที่เบอร์ '+esc(d.reporterTel)+' เพื่อนัดลงเยี่ยมค่ะ<br><span class="note-small">ไม่ต้องส่งซ้ำนะคะ</span><br><a class="btn sm" style="margin-top:8px;display:inline-block;text-decoration:none;" href="'+esc(url)+'" target="_blank" rel="noopener">💬 (ทางเลือก) ส่งข้อความเดียวกันทาง LINE ด้วย</a></div>';
+  toast("ส่งเรื่องขอลงเยี่ยมเรียบร้อยแล้วค่ะ");
 }
 async function submitRef(ev){
   ev.preventDefault();
@@ -896,18 +903,20 @@ async function submitRef(ev){
   if(!d.patientName||!d.address||!d.reporterName||!d.reporterTel.replace(/\D/g,"")){showRefError("โปรดกรอกช่องที่มีเครื่องหมาย * ให้ครบค่ะ (ชื่อผู้ป่วย ที่อยู่ ชื่อ อสม. และเบอร์โทร อสม.)",refLineUrl(d));return;}
   if(!d.reasons.length&&!d.detail){showRefError("โปรดเลือกเหตุผลที่อยากให้ลงเยี่ยมอย่างน้อย 1 ข้อ หรือพิมพ์รายละเอียดค่ะ",refLineUrl(d));return;}
   btn.disabled=true;var old=btn.textContent;btn.textContent="กำลังส่ง…";
-  sendRefEmailCopy(d); /* ส่งสำเนาอีเมลแบบเงียบ ๆ ไม่โชว์ปุ่ม (ถ้าตั้งค่า endpoint ไว้) */
+  var emailCopyPromise=sendRefEmailCopy(d); /* ส่งสำเนาอีเมลแบบเงียบ ๆ ไม่โชว์ปุ่ม (ถ้าตั้งค่า endpoint ไว้) */
   sendRefSheetCopy(d); /* ส่งสำเนาเข้า Google Sheet แบบเงียบ ๆ (ถ้าตั้งค่า endpoint ไว้) */
   try{
-    if(!await ensureRefReady()){showRefError("ตอนนี้ระบบส่งเรื่องยังเชื่อมต่อไม่ได้ค่ะ ลองกดส่งอีกครั้ง หรือส่งทาง LINE แทนก่อนได้เลย",refLineUrl(d));return;}
+    if(!await ensureRefReady()){
+      var emailOk=false; try{emailOk=await emailCopyPromise;}catch(e){emailOk=false;}
+      if(emailOk){showRefEmailOnlySuccess(d);clearRefFormFields();}
+      else showRefError("ตอนนี้ระบบส่งเรื่องยังเชื่อมต่อไม่ได้ค่ะ ลองกดส่งอีกครั้ง หรือส่งทาง LINE แทนก่อนได้เลย",refLineUrl(d));
+      return;
+    }
     var reply=await refSocket.rpc.submitReferral(JSON.stringify(d));
     var r;try{r=JSON.parse(reply);}catch(e){r=null;}
     if(r&&r.ok){
       showRefSuccess(r.id||"",d);
-      ["refPatientName","refPatientTel","refAddr","refDetail","refPreferred","refNote"].forEach(function(id){document.getElementById(id).value="";});
-      $$("#refReasons input[type=checkbox]").forEach(function(c){c.checked=false;});
-      syncRefReasonCount();
-      $("#refUrgency").value="normal";
+      clearRefFormFields();
       if(refIsStaff)refreshRefInbox();
     }else{
       showRefError("ส่งไม่สำเร็จ: "+((r&&r.error)||"ไม่ทราบสาเหตุ")+" — แก้ไขแล้วกดส่งอีกครั้ง หรือส่งทาง LINE แทนได้ค่ะ",refLineUrl(d));
@@ -946,9 +955,10 @@ function renderRefInbox(){
     if(x.reporterTel)h+='<a class="btn sm primary" style="text-decoration:none;" href="'+esc(telHref(x.reporterTel))+'">📞 โทร อสม. '+esc(x.reporterTel)+'</a>';
     if(x.patientTel)h+='<a class="btn sm" style="text-decoration:none;" href="'+esc(telHref(x.patientTel))+'">📞 โทรผู้ป่วย/ญาติ '+esc(x.patientTel)+'</a>';
     if(x.status!=="done"&&x.status!=="closed")h+='<button class="btn sm" type="button" data-act="addPatient" data-id="'+esc(x.id||"")+'">＋ เพิ่มลงฐานผู้ป่วย (กรอกต่อ)</button>';
-    if(x.status==="new")h+='<button class="btn sm warn-btn" type="button" data-act="status" data-status="seen" data-id="'+esc(x.id||"")+'">รับเรื่องแล้ว</button>';
-    if(x.status!=="scheduled"&&x.status!=="done"&&x.status!=="closed")h+='<button class="btn sm" type="button" data-act="status" data-status="scheduled" data-id="'+esc(x.id||"")+'">นัดเยี่ยมแล้ว</button>';
-    if(x.status!=="done"&&x.status!=="closed")h+='<button class="btn sm" type="button" data-act="status" data-status="done" data-id="'+esc(x.id||"")+'">เยี่ยมเสร็จ</button>';
+    [["seen","รับเรื่อง"],["scheduled","กำลังดำเนินการ"],["done","เสร็จแล้ว"]].forEach(function(st){
+      var active=(x.status===st[0])||(st[0]==="done"&&x.status==="closed");
+      h+='<button class="btn sm'+(active?" stage-on":"")+'" type="button" data-act="status" data-status="'+st[0]+'" data-id="'+esc(x.id||"")+'"'+(active?" disabled":"")+'>'+(active?"✓ ":"")+st[1]+'</button>';
+    });
     h+='<button class="btn sm danger" type="button" data-act="delete" data-id="'+esc(x.id||"")+'">ลบเรื่องนี้</button>';
     h+='</div></div>';
     return h;
@@ -1347,7 +1357,6 @@ function wire(){
   $("#refReasons").addEventListener("change",syncRefReasonCount);
   syncRefReasonCount();
   $("#refRefreshBtn").addEventListener("click",function(){refreshRefInbox();});
-  $("#refCopyBtn").addEventListener("click",copyRefLink);
   $("#refList").addEventListener("click",refListAction);
 }
 
@@ -1360,7 +1369,6 @@ function wire(){
   rebuildPatients();
   refreshAll();
   if(patients.length)toast("โหลดฐานข้อมูลผู้ป่วย ศูนย์ฯ 7 จำนวน "+patients.length+" รายแล้ว");
-  setRefShareLink();
   if(/(^|[#?&])asm(=|&|$|#)/.test(location.hash+location.search))switchTab("ref");
   initRefSocket();
 })();
